@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Birthday cards admin</title>
+<script>
+var CONFIG = {
+  url: "https://qhtyusqknkbaalzibbsa.supabase.co",
+  key: "sb_publishable_vKnh4rHe5C8G0ip-U-t3LA_eHP3s6m7"
+};
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Same table-and-paper look as the card. Layout: one column; create form, then the list of celebrants. */
+:root{color-scheme:light;--bg1:#10323a;--bg2:#0b262c;--paper:#fbf6ea;--ink:#1c2a5e;--pop:#d92b58;--pop-deep:#96173a;--rule:#d9cfb8;--muted:#6c6a5c;--ok:#1f6b4a;--bad:#b3261e;
+  --display:"Bagel Fat One","Arial Black",Impact,sans-serif;--ui:Figtree,"Segoe UI",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{background:var(--bg2)}
+body{margin:0;padding:28px 16px 48px;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,var(--bg1) 0%,var(--bg2) 75%);color:var(--ink);font:500 15px/1.45 var(--ui)}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.wrap{max-width:900px;margin:0 auto;display:grid;gap:18px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#fff}
+.top h1{font:400 clamp(26px,4vw,34px)/1 var(--display);margin:0}
+.panel{background:var(--paper);border-radius:10px;padding:22px 22px 20px;box-shadow:0 18px 50px rgba(0,0,0,.4);display:grid;gap:14px}
+.panel h2{font:400 22px/1.1 var(--display);margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+label.f{display:grid;gap:5px;align-content:start;font-size:13px;font-weight:600;color:var(--muted)}
+input.in,select.in{width:100%;border:1.5px solid var(--rule);border-radius:9px;background:#fff;padding:9px 11px;color:var(--ink);font-weight:500;font-size:15px}
+.hint{font-size:12px;font-weight:500;color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.primary{font:400 17px/1 var(--display);letter-spacing:.03em;background:var(--pop);color:#fff;border:0;border-radius:99px;padding:12px 22px 11px;box-shadow:0 3px 0 var(--pop-deep)}
+.primary:disabled{opacity:.5;cursor:default}
+.quiet{background:none;border:1.5px solid var(--rule);border-radius:99px;padding:7px 13px;color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap}
+.quiet:hover{border-color:var(--pop);color:var(--pop)}
+.quiet.danger{color:var(--bad)}
+.ghost{background:none;border:1.5px solid rgba(255,255,255,.35);border-radius:99px;padding:7px 14px;color:#fff;font-weight:600;font-size:13px}
+.msg{margin:0;font-size:14px;min-height:1.45em}
+.msg.bad{color:var(--bad)}.msg.ok{color:var(--ok)}
+.made{border:1.5px solid var(--ok);border-radius:10px;padding:12px 14px;background:#fff;display:grid;gap:8px}
+.made b{font-weight:700}
+.link{font:500 13px/1.4 ui-monospace,Menlo,Consolas,monospace;word-break:break-all;color:var(--ink)}
+</style>
+<div class="wrap">
+  <div class="top"><h1>Birthday cards</h1><button id="lock" class="ghost" type="button" hidden>Lock this page</button></div>
+
+  <form id="unlock" class="panel" hidden>
+    <h2>Enter your admin code</h2>
+    <div class="row"><input id="admincode" class="in" type="password" autocomplete="current-password" aria-label="Admin code" style="max-width:320px"><button class="primary" type="submit">Unlock</button></div>
+    <p id="unlockmsg" class="msg">Only the card organiser has this code.</p>
+  </form>
+
+  <form id="create" class="panel" hidden>
+    <h2>New card</h2>
+    <div class="grid">
+      <label class="f">Celebrant's name<input id="c-name" class="in" maxlength="40" autocomplete="off" placeholder="e.g. Jonette"></label>
+      <label class="f">The card is for<select id="c-gender" class="in"><option value="female">A woman</option><option value="male">A man</option><option value="">Anyone</option></select></label>
+      <label class="f">Design<select id="c-theme" class="in"></select></label>
+      <label class="f">Link name<input id="c-slug" class="in" maxlength="40" autocomplete="off" placeholder="jonette"><span class="hint">Lowercase letters, numbers and dashes. Goes in the link.</span></label>
+      <label class="f">Team code<input id="c-code" class="in" maxlength="40" autocomplete="off" placeholder="JONETTE2026"><span class="hint">Teammates need this to open and sign. Capitals matter.</span></label>
+    </div>
+    <div class="row"><button id="c-go" class="primary" type="submit">Create card</button></div>
+    <p id="c-msg" class="msg" role="status"></p>
+    <div id="made" class="made" hidden>
+      <span><b id="made-title"></b></span>
+      <span class="link" id="made-link"></span>
+      <div class="row"><button id="made-copy" class="quiet" type="button">Copy team link</button><a id="made-open" class="quiet" target="_blank" rel="noopener">Open card</a></div>
+    </div>
+  </form>
+
+<style>
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:#fff;border:1.5px solid var(--rule);border-left:6px solid var(--sw,#ffcf3f);border-radius:10px;padding:12px 14px}
+.item a.name{font:400 20px/1.15 var(--display);color:var(--ink);text-decoration:none;overflow-wrap:anywhere}
+.item a.name:hover{color:var(--pop);text-decoration:underline;text-underline-offset:3px}
+.meta{grid-column:1;display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.acts{grid-column:2;grid-row:1/span 2;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
+.empty{margin:0;color:var(--muted)}
+@media (max-width:620px){.item{grid-template-columns:1fr}.acts{grid-column:1;grid-row:auto;justify-content:flex-start}}
+</style>
+  <section id="cards" class="panel" hidden aria-labelledby="list-title">
+    <div class="row" style="justify-content:space-between"><h2 id="list-title">Celebrants</h2><span id="l-count" class="hint"></span></div>
+    <p id="l-msg" class="msg" role="status"></p>
+    <div id="list" class="list"></div>
+  </section>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var DESIGNS={classic:['Classic yellow','#ffcf3f'],blush:['Blush','#f9d3dc'],garden:['Garden','#e4efd9'],confetti:['Confetti','#ff9fcf'],lavender:['Lavender','#ddd2f7'],champagne:['Champagne','#f3e3d6'],
+               midnight:['Midnight','#141c3a'],retro:['Retro','#f4a259'],gameday:['Game day','#1f7a4a'],slate:['Slate','#f4f5f7'],trail:['Trail','#e9dcc1']};
+  var GROUPS=[['For her',['blush','garden','confetti','lavender','champagne']],['For him',['midnight','retro','gameday','slate','trail']],['Other',['classic']]];
+  var FOR={female:'Woman',male:'Man'};
+  var KEY='bdaycard.admin',admin='',cards=[];
+  var store={get:function(){try{return localStorage.getItem(KEY)}catch(e){return null}},set:function(v){try{localStorage.setItem(KEY,v)}catch(e){}},del:function(){try{localStorage.removeItem(KEY)}catch(e){}}};
+  var base=new URL('./',location.href).href;
+  function cardLink(slug,code){return base+'?card='+encodeURIComponent(slug)+'&code='+encodeURIComponent(code)}
+
+  async function rpc(fn,args){
+    var r=await fetch(CONFIG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
+    var t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}
+    if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));
+    return j;
+  }
+  function msg(el,text,kind){el.textContent=text;el.className='msg'+(kind?' '+kind:'')}
+  function copy(text,btn){
+    var done=function(){var o=btn.textContent;btn.textContent='Copied';setTimeout(function(){btn.textContent=o},1500)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(text).then(done,function(){prompt('Copy this link:',text)});
+    else prompt('Copy this link:',text);
+  }
+
+  // design picker
+  var sel=$('c-theme');
+  var o=document.createElement('option');o.value='random';o.textContent='Random';sel.appendChild(o);
+  GROUPS.forEach(function(g){var og=document.createElement('optgroup');og.label=g[0];g[1].forEach(function(k){var op=document.createElement('option');op.value=k;op.textContent=DESIGNS[k][0];og.appendChild(op)});sel.appendChild(og)});
+
+  // suggestions from the name, until the field is edited by hand
+  var nameIn=$('c-name'),slugIn=$('c-slug'),codeIn=$('c-code'),slugTouched=false,codeTouched=false;
+  function plain(s){return s.normalize('NFD').replace(/[̀-ͯ]/g,'')}
+  nameIn.addEventListener('input',function(){
+    var n=plain(nameIn.value.trim());
+    if(!slugTouched)slugIn.value=n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'').slice(0,40);
+    if(!codeTouched)codeIn.value=n?(n.split(/\s+/)[0].toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12)+new Date().getFullYear()):'';
+  });
+  slugIn.addEventListener('input',function(){slugTouched=true;slugIn.value=slugIn.value.toLowerCase().replace(/[^a-z0-9-]/g,'')});
+  codeIn.addEventListener('input',function(){codeTouched=true});
+
+  function render(){
+    var list=$('list');list.replaceChildren();
+    $('l-count').textContent=cards.length===1?'1 card':cards.length+' cards';
+    if(!cards.length){var p=document.createElement('p');p.className='empty';p.textContent='No cards yet. Create one above.';list.appendChild(p);return}
+    cards.forEach(function(c){
+      var d=DESIGNS[c.theme]||DESIGNS.classic,link=cardLink(c.slug,c.passcode);
+      var el=document.createElement('article');el.className='item';el.style.setProperty('--sw',d[1]);
+      var a=document.createElement('a');a.className='name';a.href=link;a.target='_blank';a.rel='noopener';a.textContent=c.recipient||c.slug;el.appendChild(a);
+      var acts=document.createElement('div');acts.className='acts';
+      var cp=document.createElement('button');cp.type='button';cp.className='quiet';cp.textContent='Copy link';cp.addEventListener('click',function(){copy(link,cp)});acts.appendChild(cp);
+      var rr=document.createElement('button');rr.type='button';rr.className='quiet';rr.textContent='New design';
+      rr.addEventListener('click',async function(){rr.disabled=true;try{var t=await rpc('admin_reroll',{p_admin:admin,p_slug:c.slug});msg($('l-msg'),(c.recipient||c.slug)+' now has the '+((DESIGNS[t]||[t])[0])+' design.','ok');await refresh()}catch(e){msg($('l-msg'),'Could not change the design: '+e.message,'bad')}rr.disabled=false});
+      acts.appendChild(rr);
+      var del=document.createElement('button');del.type='button';del.className='quiet danger';del.textContent='Delete';var armed=false;
+      del.addEventListener('click',async function(){
+        if(!armed){armed=true;del.textContent=c.notes>0?'Delete with '+c.notes+' notes?':'Click again to delete';setTimeout(function(){armed=false;del.textContent='Delete'},4000);return}
+        del.disabled=true;try{await rpc('admin_delete',{p_admin:admin,p_slug:c.slug});msg($('l-msg'),(c.recipient||c.slug)+'’s card and its notes are deleted.','ok');await refresh()}catch(e){msg($('l-msg'),'Could not delete: '+e.message,'bad');del.disabled=false}
+      });
+      acts.appendChild(del);el.appendChild(acts);
+      var m=document.createElement('div');m.className='meta';
+      [['Code',c.passcode],['Notes',String(c.notes)],['Design',d[0]],['For',FOR[c.gender]||'Anyone'],['Link name',c.slug],['Created',new Date(c.created_at).toLocaleDateString()]].forEach(function(x){
+        var s=document.createElement('span'),b=document.createElement('b');s.append(x[0]+': ');b.textContent=x[1];s.appendChild(b);m.appendChild(s)});
+      el.appendChild(m);list.appendChild(el);
+    });
+  }
+  async function refresh(){cards=(await rpc('admin_list',{p_admin:admin}))||[];render()}
+
+  function locked(text){
+    admin='';store.del();$('unlock').hidden=false;$('create').hidden=true;$('cards').hidden=true;$('lock').hidden=true;
+    if(text)msg($('unlockmsg'),text,'bad');
+  }
+  async function unlock(code){
+    admin=code;msg($('unlockmsg'),'Checking the code');
+    try{await refresh()}
+    catch(e){locked(/admin code/i.test(e.message)?'That admin code did not work.':'Could not connect ('+e.message+'). Try again.');return}
+    store.set(code);$('unlock').hidden=true;$('create').hidden=false;$('cards').hidden=false;$('lock').hidden=false;
+  }
+  $('unlock').addEventListener('submit',function(e){e.preventDefault();var c=$('admincode').value.trim();if(c)unlock(c)});
+  $('lock').addEventListener('click',function(){$('admincode').value='';locked();msg($('unlockmsg'),'Locked. Enter the admin code to open the page again.')});
+
+  $('create').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var name=nameIn.value.trim(),slug=slugIn.value.trim(),code=codeIn.value.trim();
+    if(!name){msg($('c-msg'),'Add the celebrant’s name.','bad');nameIn.focus();return}
+    if(!slug){msg($('c-msg'),'Add a link name.','bad');slugIn.focus();return}
+    if(!code){msg($('c-msg'),'Add a team code.','bad');codeIn.focus();return}
+    $('c-go').disabled=true;msg($('c-msg'),'Creating the card');
+    try{
+      var r=await rpc('admin_create',{p_admin:admin,p_slug:slug,p_recipient:name,p_passcode:code,p_gender:$('c-gender').value,p_theme:sel.value});
+      var link=cardLink(r.slug,code);
+      $('made-title').textContent=name+'’s card is ready with the '+((DESIGNS[r.theme]||[r.theme])[0])+' design.';
+      $('made-link').textContent=link;$('made-open').href=link;$('made').hidden=false;
+      $('made-copy').onclick=function(){copy(link,$('made-copy'))};
+      msg($('c-msg'),'');nameIn.value='';slugIn.value='';codeIn.value='';slugTouched=codeTouched=false;sel.value='random';
+      await refresh();
+    }catch(err){msg($('c-msg'),err.message,'bad')}
+    $('c-go').disabled=false;
+  });
+
+  var saved=store.get();
+  if(saved)unlock(saved);else locked();
+})();
+</script>
+</body>
+</html>
