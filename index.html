@@ -107,6 +107,8 @@ try{(function(){var s=(new URLSearchParams(location.search).get('card')||'main')
 .note footer{margin-top:4px;font-size:.84em;opacity:.85;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .note footer button{font:600 12px/1 var(--ui);color:var(--muted);background:none;border:1px solid var(--rule);border-radius:99px;padding:5px 9px}
 .note footer button:hover{color:var(--pop);border-color:var(--pop)}
+.intro{margin:0;font:500 30px/1.2 var(--hand);color:var(--ink)}
+#dlrow .status{min-height:0}
 #empty{margin:0;padding:26px 18px;border:2px dashed var(--rule);border-radius:10px;text-align:center;font:500 27px/1.2 var(--hand);color:var(--muted)}
 
 form.block{border-top:2px solid var(--rule);padding-top:20px;display:grid;gap:12px}
@@ -130,7 +132,9 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
 @media (max-width:720px){.inside{padding:24px 20px 22px;background-image:none}}
 </style>
   <section class="inside" aria-label="Inside of the card">
-    <header><h2>Notes from the team</h2><span id="count" role="status">Opening the card</span></header>
+    <header><h2 id="nh">Notes from the team</h2><span id="count" role="status">Opening the card</span></header>
+    <p id="intro" class="intro" hidden></p>
+    <div id="dlrow" class="row" hidden><button id="dl" class="quiet" type="button">Download as image</button><span id="dlmsg" class="status" role="status"></span></div>
     <div id="notes" aria-live="polite"></div>
     <p id="empty" hidden>No notes yet. Be the first to sign.</p>
 
@@ -206,6 +210,7 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
   var params=new URLSearchParams(location.search),admin=params.get('admin')||'';
   var slug=String(params.get('card')||'main').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'main';
   var codeKey=slug==='main'?'bdaycard.code':'bdaycard.code.'+slug, mineKey=slug==='main'?'bdaycard.mine':'bdaycard.mine.'+slug, themeKey='bdaycard.theme.'+slug;
+  var mode='team',recName='';
   var code='',notes=[],mine=null,mineRef=null,dirty=false,font='caveat',ink='navy',timer=null;
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
   function fam(k){return '"'+(FONTS[k]||FONTS.caveat)[0]+'","Segoe Print","Bradley Hand",cursive'}
@@ -222,7 +227,7 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
   applyTheme(store.get(themeKey));
 
   function setRecipient(v){
-    var rec=String(v||'').trim().slice(0,40);
+    var rec=String(v||'').trim().slice(0,40);recName=rec;
     $('who').textContent=rec?rec+'!':'';$('who').hidden=!rec;
     document.title=rec?'Happy Birthday, '+rec:'Team birthday card';
   }
@@ -257,7 +262,7 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
       var p=document.createElement('p');p.textContent=n.body;el.appendChild(p);
       var f=document.createElement('footer'),s=document.createElement('span');
       s.textContent='— '+n.name+(mine&&n.id===mine.id?' (you)':'');f.appendChild(s);
-      if(admin&&!(mine&&n.id===mine.id)){var b=document.createElement('button');b.type='button';b.textContent='Remove';
+      if(admin&&mode==='team'&&!(mine&&n.id===mine.id)){var b=document.createElement('button');b.type='button';b.textContent='Remove';
         b.addEventListener('click',async function(){b.disabled=true;try{await rpc('card_admin_remove',{p_admin:admin,p_id:n.id});await load()}catch(e){b.disabled=false;b.textContent='Could not remove: '+e.message}});f.appendChild(b)}
       el.appendChild(f);list.appendChild(el);
     });
@@ -275,12 +280,100 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
   }
   async function load(){
     var res=await rpc('card_open',{p_card:slug,p_code:code})||{};
+    mode=res.mode==='view'?'view':'team';
     setRecipient(res.recipient);applyTheme(res.theme);
     notes=(res.notes||[]).map(function(r){return{id:String(r.id),name:String(r.name||'Someone').slice(0,40),body:String(r.body||'').slice(0,400),font:r.font,ink:r.ink}});
-    mine=mineRef?(notes.find(function(n){return n.id===mineRef.id})||null):null;
-    if(mineRef&&!mine){mineRef=null;store.del(mineKey)}
+    mine=(mode==='team'&&mineRef)?(notes.find(function(n){return n.id===mineRef.id})||null):null;
+    if(mode==='team'&&mineRef&&!mine){mineRef=null;store.del(mineKey)}
+    $('nh').textContent=mode==='view'?'Notes from your team':'Notes from the team';
+    var intro=$('intro');
+    if(mode==='view'){intro.textContent=notes.length?'Your team left you '+(notes.length===1?'a note':notes.length+' notes')+'. Happy birthday!':'Your team is still writing. Check back soon.';intro.hidden=false}
+    else intro.hidden=true;
+    $('dlrow').hidden=!(mode==='view'||admin);
     syncForm();render();
   }
+
+  /* ---- Download the whole card, with every note, as one PNG image ---- */
+  function wrap(ctx,text,maxW){
+    var out=[];
+    String(text).split('\n').forEach(function(par){
+      var words=par.split(/\s+/).filter(Boolean),line='';
+      if(!words.length){out.push('');return}
+      words.forEach(function(w){
+        var t=line?line+' '+w:w;
+        if(ctx.measureText(t).width<=maxW){line=t;return}
+        if(line)out.push(line);
+        while(ctx.measureText(w).width>maxW&&w.length>1){var k=w.length;while(k>1&&ctx.measureText(w.slice(0,k)).width>maxW)k--;out.push(w.slice(0,k));w=w.slice(k)}
+        line=w;
+      });
+      out.push(line);
+    });
+    return out;
+  }
+  function artImage(){
+    return new Promise(function(res){
+      var svg=$('art').querySelector('svg');if(!svg)return res(null);
+      var c=svg.cloneNode(true),a=svg.querySelectorAll('*'),b=c.querySelectorAll('*');
+      for(var i=0;i<a.length;i++){var s=getComputedStyle(a[i]);
+        ['fill','stroke','stroke-width','stroke-linecap','stroke-linejoin','opacity'].forEach(function(p){var val=s.getPropertyValue(p);if(val)b[i].setAttribute(p,val)});
+        b[i].removeAttribute('class')}
+      c.setAttribute('xmlns','http://www.w3.org/2000/svg');c.setAttribute('width','520');c.setAttribute('height','400');
+      var img=new Image();img.onload=function(){res(img)};img.onerror=function(){res(null)};
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(c));
+    });
+  }
+  async function exportImage(){
+    var cs=getComputedStyle(document.body),v=function(n){return cs.getPropertyValue(n).trim()};
+    var disp=v('--display'),tStyle=v('--title-style')||'normal',tWeight=v('--title-weight')||'400',ts=parseFloat(v('--ts'))||1;
+    var ui='Figtree,"Segoe UI",system-ui,sans-serif',hand='Caveat,"Segoe Print",cursive';
+    var W=1600,P=72,GAP=48,COLS=3,colW=(W-2*P-GAP*(COLS-1))/COLS,NS=36,LH=46;
+    var titleFont=function(sz){return tStyle+' '+tWeight+' '+sz+'px '+disp};
+    var loads=[document.fonts.load(titleFont(Math.round(104*ts))),document.fonts.load('500 76px Caveat'),document.fonts.load('600 22px Figtree')];
+    notes.forEach(function(n){loads.push(document.fonts.load(NS+'px '+fam(n.font)))});
+    try{await Promise.all(loads)}catch(e){}
+    var art=await artImage();
+    var cv=document.createElement('canvas');cv.width=W;cv.height=100;var ctx=cv.getContext('2d');
+    var placed=[],cols=[];for(var i=0;i<COLS;i++)cols.push(0);
+    notes.forEach(function(n){
+      ctx.font=NS+'px '+fam(n.font);var lines=wrap(ctx,n.body,colW-16);
+      var h=lines.length*LH+LH+28,c=cols.indexOf(Math.min.apply(null,cols));
+      placed.push({n:n,lines:lines,x:P+c*(colW+GAP),y:cols[c],h:h});cols[c]+=h+20;
+    });
+    var COVER=440,TOP=COVER+140,body=Math.max(Math.max.apply(null,cols),120);
+    cv.height=TOP+body+110;ctx=cv.getContext('2d');
+    ctx.fillStyle=v('--paper');ctx.fillRect(0,0,W,cv.height);
+    ctx.fillStyle=v('--cover');ctx.fillRect(0,0,W,COVER);
+    if(art)ctx.drawImage(art,W-P-520,(COVER-400)/2,520,400);
+    var sz=Math.round(104*ts);ctx.font=titleFont(sz);
+    while(ctx.measureText('Happy Birthday').width>W-2*P-560&&sz>40){sz-=4;ctx.font=titleFont(sz)}
+    var x=P,y=110+sz*0.75;
+    [['Happy ',v('--cover-ink')],['Birth',v('--pop')],['day',v('--cover-ink')]].forEach(function(p){ctx.fillStyle=p[1];ctx.fillText(p[0],x,y);x+=ctx.measureText(p[0]).width});
+    if(recName){ctx.save();ctx.translate(P+6,y+105);ctx.rotate(-3*Math.PI/180);ctx.font='500 76px '+hand;ctx.fillStyle=v('--cover-ink');ctx.fillText(recName+'!',0,0);ctx.restore()}
+    ctx.font='600 22px '+ui;ctx.fillStyle=v('--cover-ink');if('letterSpacing' in ctx)ctx.letterSpacing='3px';
+    ctx.fillText('WITH LOVE FROM THE WHOLE TEAM',P,COVER-48);if('letterSpacing' in ctx)ctx.letterSpacing='0px';
+    ctx.fillStyle=v('--ink');ctx.font=tStyle+' '+tWeight+' 46px '+disp;ctx.fillText('Notes from your team',P,COVER+92);
+    placed.forEach(function(p){
+      ctx.save();ctx.translate(p.x+colW/2,TOP+p.y+p.h/2);ctx.rotate(tilt(p.n.id)*Math.PI/180);ctx.translate(-colW/2,-p.h/2);
+      ctx.fillStyle=col(p.n.ink);ctx.font=NS+'px '+fam(p.n.font);
+      p.lines.forEach(function(l,i){ctx.fillText(l,8,LH*(i+1)-8)});
+      ctx.globalAlpha=.85;ctx.font=Math.round(NS*.84)+'px '+fam(p.n.font);ctx.fillText('— '+p.n.name,8,LH*(p.lines.length+1)-4);
+      ctx.restore();
+    });
+    if(!placed.length){ctx.fillStyle=v('--muted');ctx.font='500 40px '+hand;ctx.fillText('No notes yet.',P,TOP+50)}
+    ctx.fillStyle=v('--muted');ctx.font='500 22px '+ui;ctx.textAlign='center';
+    ctx.fillText(notes.length+(notes.length===1?' note':' notes')+' · '+new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),W/2,cv.height-44);
+    return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('the browser could not make it'))},'image/png')});
+  }
+  $('dl').addEventListener('click',async function(){
+    var b=$('dl');b.disabled=true;$('dlmsg').textContent='Making the image';
+    try{
+      var blob=await exportImage(),url=URL.createObjectURL(blob),a=document.createElement('a');
+      a.href=url;a.download='Happy-Birthday'+(recName?'-'+recName.replace(/[^A-Za-z0-9]+/g,'-').replace(/-+$/,''):'')+'.png';
+      document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(url)},5000);
+      $('dlmsg').textContent='Saved to your downloads.';
+    }catch(e){$('dlmsg').textContent='Could not make the image ('+e.message+').'}
+    b.disabled=false;
+  });
   async function open(c){
     code=c;
     try{await load()}
@@ -289,7 +382,7 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
       else{count.textContent='Could not load';showGate('The card could not load ('+e.message+'). Check your connection and try again.')}
       return;
     }
-    store.set(codeKey,code);gate.hidden=true;sign.hidden=false;
+    store.set(codeKey,code);gate.hidden=true;sign.hidden=(mode==='view');
     if(!timer)timer=setInterval(function(){if(!document.hidden)load().catch(function(){})},20000);
   }
 
