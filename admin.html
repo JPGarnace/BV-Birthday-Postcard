@@ -41,6 +41,7 @@ input.in,select.in{width:100%;border:1.5px solid var(--rule);border-radius:9px;b
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .primary{font:400 17px/1 var(--display);letter-spacing:.03em;background:var(--pop);color:#fff;border:0;border-radius:99px;padding:12px 22px 11px;box-shadow:0 3px 0 var(--pop-deep)}
 .primary:disabled{opacity:.5;cursor:default}
+a.quiet{text-decoration:none;display:inline-block}
 .quiet{background:none;border:1.5px solid var(--rule);border-radius:99px;padding:7px 13px;color:var(--ink);font-weight:600;font-size:13px;white-space:nowrap}
 .quiet:hover{border-color:var(--pop);color:var(--pop)}
 .quiet.danger{color:var(--bad)}
@@ -146,7 +147,10 @@ input.in,select.in{width:100%;border:1.5px solid var(--rule);border-radius:9px;b
       var el=document.createElement('article');el.className='item';el.style.setProperty('--sw',d[1]);
       var a=document.createElement('a');a.className='name';a.href=link;a.target='_blank';a.rel='noopener';a.textContent=c.recipient||c.slug;el.appendChild(a);
       var acts=document.createElement('div');acts.className='acts';
-      var cp=document.createElement('button');cp.type='button';cp.className='quiet';cp.textContent='Copy link';cp.addEventListener('click',function(){copy(link,cp)});acts.appendChild(cp);
+      var cp=document.createElement('button');cp.type='button';cp.className='quiet';cp.textContent='Team link';cp.title='Copy the link teammates use to sign';cp.addEventListener('click',function(){copy(link,cp)});acts.appendChild(cp);
+      if(c.view_code){var vlink=cardLink(c.slug,c.view_code);
+        var cv=document.createElement('button');cv.type='button';cv.className='quiet';cv.textContent='Celebrant link';cv.title='Copy the read-only link for the birthday person';cv.addEventListener('click',function(){copy(vlink,cv)});acts.appendChild(cv);
+        var ov=document.createElement('a');ov.className='quiet';ov.href=vlink;ov.target='_blank';ov.rel='noopener';ov.textContent='Open & download';acts.appendChild(ov)}
       var rr=document.createElement('button');rr.type='button';rr.className='quiet';rr.textContent='New design';
       rr.addEventListener('click',async function(){rr.disabled=true;try{var t=await rpc('admin_reroll',{p_admin:admin,p_slug:c.slug});msg($('l-msg'),(c.recipient||c.slug)+' now has the '+((DESIGNS[t]||[t])[0])+' design.','ok');await refresh()}catch(e){msg($('l-msg'),'Could not change the design: '+e.message,'bad')}rr.disabled=false});
       acts.appendChild(rr);
@@ -157,7 +161,7 @@ input.in,select.in{width:100%;border:1.5px solid var(--rule);border-radius:9px;b
       });
       acts.appendChild(del);el.appendChild(acts);
       var m=document.createElement('div');m.className='meta';
-      [['Code',c.passcode],['Notes',String(c.notes)],['Design',d[0]],['For',FOR[c.gender]||'Anyone'],['Link name',c.slug],['Created',new Date(c.created_at).toLocaleDateString()]].forEach(function(x){
+      [['Team code',c.passcode],['Celebrant code',c.view_code||'run add-celebrant-view.sql'],['Notes',String(c.notes)],['Design',d[0]],['For',FOR[c.gender]||'Anyone'],['Link name',c.slug],['Created',new Date(c.created_at).toLocaleDateString()]].forEach(function(x){
         var s=document.createElement('span'),b=document.createElement('b');s.append(x[0]+': ');b.textContent=x[1];s.appendChild(b);m.appendChild(s)});
       el.appendChild(m);list.appendChild(el);
     });
