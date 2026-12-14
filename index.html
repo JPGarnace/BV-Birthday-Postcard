@@ -6,13 +6,11 @@
 <meta name="robots" content="noindex">
 <title>Team birthday card</title>
 <script>
-/* ====== EDIT THESE THREE LINES ====== */
+/* Supabase connection. Celebrant names and codes live in the database (table "cards"). */
 var CONFIG = {
-  url: "https://qhtyusqknkbaalzibbsa.supabase.co",   				   // Supabase project URL
-  key: "sb_publishable_vKnh4rHe5C8G0ip-U-t3LA_eHP3s6m7",               // Supabase publishable key (starts with sb_publishable_)
-  recipient: "Leo"                              // Birthday person's name, e.g. "Maria". Leave "" for none.
+  url: "https://qhtyusqknkbaalzibbsa.supabase.co",
+  key: "sb_publishable_vKnh4rHe5C8G0ip-U-t3LA_eHP3s6m7"
 };
-/* ==================================== */
 </script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600&family=Caveat:wght@500&family=Kalam&family=Patrick+Hand&family=Shadows+Into+Light&family=Gloria+Hallelujah&family=Reenie+Beanie&display=swap">
 <style>
@@ -124,14 +122,19 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
   var INKS={navy:['#1c2a5e','Navy'],berry:['#c2274f','Raspberry'],green:['#1f6b4a','Green'],violet:['#5b2d91','Violet'],black:['#22201d','Black']};
   var signer=$('signer'),ta=$('text'),save=$('save'),remove=$('remove'),statusEl=$('status'),list=$('notes'),empty=$('empty'),count=$('count'),gate=$('gate'),sign=$('sign');
   var params=new URLSearchParams(location.search),admin=params.get('admin')||'';
+  var slug=String(params.get('card')||'main').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'main';
+  var codeKey=slug==='main'?'bdaycard.code':'bdaycard.code.'+slug, mineKey=slug==='main'?'bdaycard.mine':'bdaycard.mine.'+slug;
   var code='',notes=[],mine=null,mineRef=null,dirty=false,font='caveat',ink='navy',timer=null;
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
   function fam(k){return '"'+(FONTS[k]||FONTS.caveat)[0]+'","Segoe Print","Bradley Hand",cursive'}
   function col(k){return (INKS[k]||INKS.navy)[0]}
   function say(t){statusEl.textContent=t}
 
-  var rec=String(CONFIG.recipient||'').trim().slice(0,40);
-  if(rec){$('who').textContent=rec+'!';$('who').hidden=false;document.title='Happy Birthday, '+rec}
+  function setRecipient(v){
+    var rec=String(v||'').trim().slice(0,40);
+    $('who').textContent=rec?rec+'!':'';$('who').hidden=!rec;
+    document.title=rec?'Happy Birthday, '+rec:'Team birthday card';
+  }
 
   async function rpc(fn,args){
     var r=await fetch(CONFIG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
@@ -180,21 +183,22 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
     count.textContent='Locked';if(msg)$('gatestatus').textContent=msg;
   }
   async function load(){
-    var rows=await rpc('card_notes',{p_code:code});
-    notes=(rows||[]).map(function(r){return{id:String(r.id),name:String(r.name||'Someone').slice(0,40),body:String(r.body||'').slice(0,400),font:r.font,ink:r.ink}});
+    var res=await rpc('card_open',{p_card:slug,p_code:code})||{};
+    setRecipient(res.recipient);
+    notes=(res.notes||[]).map(function(r){return{id:String(r.id),name:String(r.name||'Someone').slice(0,40),body:String(r.body||'').slice(0,400),font:r.font,ink:r.ink}});
     mine=mineRef?(notes.find(function(n){return n.id===mineRef.id})||null):null;
-    if(mineRef&&!mine){mineRef=null;store.del('bdaycard.mine')}
+    if(mineRef&&!mine){mineRef=null;store.del(mineKey)}
     syncForm();render();
   }
   async function open(c){
     code=c;
     try{await load()}
     catch(e){
-      if(/passcode/i.test(e.message)){store.del('bdaycard.code');showGate('That code did not work. Check it and try again.')}
+      if(/passcode/i.test(e.message)){store.del(codeKey);showGate('That code did not work for this card. Check the code and the link, then try again.')}
       else{count.textContent='Could not load';showGate('The card could not load ('+e.message+'). Check your connection and try again.')}
       return;
     }
-    store.set('bdaycard.code',code);gate.hidden=true;sign.hidden=false;
+    store.set(codeKey,code);gate.hidden=true;sign.hidden=false;
     if(!timer)timer=setInterval(function(){if(!document.hidden)load().catch(function(){})},20000);
   }
 
@@ -211,8 +215,8 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
         var ok=await rpc('card_update',{p_id:mineRef.id,p_token:mineRef.token,p_name:name,p_body:body,p_font:font,p_ink:ink});
         if(!ok)throw new Error('this note can no longer be edited');
       }else{
-        var r=await rpc('card_sign',{p_code:code,p_name:name,p_body:body,p_font:font,p_ink:ink});
-        mineRef={id:String(r.id),token:String(r.edit_token)};store.set('bdaycard.mine',JSON.stringify(mineRef));
+        var r=await rpc('card_sign',{p_card:slug,p_code:code,p_name:name,p_body:body,p_font:font,p_ink:ink});
+        mineRef={id:String(r.id),token:String(r.edit_token)};store.set(mineKey,JSON.stringify(mineRef));
       }
       dirty=false;await load();say('Saved. Your note is on the card.');
     }catch(err){say('Your note was not saved ('+err.message+'). Try again.')}
@@ -220,7 +224,7 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
   });
   remove.addEventListener('click',async function(){
     if(!mineRef)return;remove.disabled=true;
-    try{await rpc('card_remove',{p_id:mineRef.id,p_token:mineRef.token});mineRef=null;store.del('bdaycard.mine');dirty=false;signer.value='';ta.value='';await load();say('Your note is off the card.')}
+    try{await rpc('card_remove',{p_id:mineRef.id,p_token:mineRef.token});mineRef=null;store.del(mineKey);dirty=false;signer.value='';ta.value='';await load();say('Your note is off the card.')}
     catch(err){say('Your note could not be removed ('+err.message+'). Try again.')}
     remove.disabled=false;
   });
@@ -231,8 +235,8 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
     showGate('This card is not connected yet. Open index.html in a text editor and fill in CONFIG at the top.');
     $('code').disabled=true;gate.querySelector('button').disabled=true;return;
   }
-  try{mineRef=JSON.parse(store.get('bdaycard.mine')||'null')}catch(e){mineRef=null}
-  var start=params.get('code')||store.get('bdaycard.code');
+  try{mineRef=JSON.parse(store.get(mineKey)||'null')}catch(e){mineRef=null}
+  var start=params.get('code')||store.get(codeKey);
   if(start)open(start);else showGate();
 })();
 </script>
