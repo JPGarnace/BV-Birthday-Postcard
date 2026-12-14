@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Team birthday card</title>
+<script>
+/* ====== EDIT THESE THREE LINES ====== */
+var CONFIG = {
+  url: "https://qhtyusqknkbaalzibbsa.supabase.co",   				   // Supabase project URL
+  key: "sb_publishable_vKnh4rHe5C8G0ip-U-t3LA_eHP3s6m7",               // Supabase publishable key (starts with sb_publishable_)
+  recipient: "Leo"                              // Birthday person's name, e.g. "Maria". Leave "" for none.
+};
+/* ==================================== */
+</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Figtree:wght@400;500;600&family=Caveat:wght@500&family=Kalam&family=Patrick+Hand&family=Shadows+Into+Light&family=Gloria+Hallelujah&family=Reenie+Beanie&display=swap">
+<style>
+:root{color-scheme:dark;--table:#10323a;--table2:#0b262c;--cover:#ffcf3f;--paper:#fbf6ea;--ink:#1c2a5e;--pop:#d92b58;--soft:#b9d2d0;--rule:#d9cfb8;
+  --display:"Bagel Fat One","Arial Black",Impact,sans-serif;--ui:Figtree,"Segoe UI",system-ui,sans-serif;--hand:Caveat,"Segoe Print","Bradley Hand",cursive}
+*{box-sizing:border-box}
+html{background:var(--table2)}
+body{margin:0;padding:28px 16px 40px;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,var(--table) 0%,var(--table2) 75%);color:var(--soft);font:500 15px/1.45 var(--ui)}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pop);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.card{max-width:1040px;margin:0 auto;display:grid;grid-template-columns:minmax(240px,34%) 1fr;border-radius:10px;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.45),0 2px 0 rgba(255,255,255,.06)}
+.cover{background:var(--cover);color:var(--ink);padding:36px 28px 28px;display:flex;flex-direction:column;gap:14px;border-right:1px solid rgba(28,42,94,.25)}
+.cover h1{font:400 clamp(44px,6.2vw,72px)/.92 var(--display);margin:0;letter-spacing:.01em;text-wrap:balance}
+.cover h1 span{color:var(--pop)}
+#who{font:500 clamp(32px,4.4vw,46px)/1 var(--hand);margin:0;transform:rotate(-3deg);transform-origin:left;overflow-wrap:anywhere}
+.cover svg{width:100%;max-width:260px;height:auto;margin:auto auto 0;display:block}
+.from{margin:0;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12px}
+
+.inside{background:var(--paper);color:var(--ink);padding:30px 28px 26px;display:flex;flex-direction:column;gap:22px;min-width:0;background-image:linear-gradient(90deg,rgba(28,42,94,.07),transparent 26px)}
+.inside header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.inside h2{font:400 26px/1.1 var(--display);margin:0}
+#count{font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6c6a5c;font-variant-numeric:tabular-nums}
+#notes{columns:200px 3;column-gap:22px}
+.note{break-inside:avoid;margin:0 0 20px;padding:4px 6px;transform:rotate(var(--tilt,0deg));font-size:25px;line-height:1.2;overflow-wrap:anywhere}
+.note p{margin:0;white-space:pre-wrap}
+.note footer{margin-top:4px;font-size:.84em;opacity:.85;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.note footer button{font:600 12px/1 var(--ui);color:#6c6a5c;background:none;border:1px solid var(--rule);border-radius:99px;padding:5px 9px}
+.note footer button:hover{color:var(--pop);border-color:var(--pop)}
+#empty{margin:0;padding:26px 18px;border:2px dashed var(--rule);border-radius:10px;text-align:center;font:500 27px/1.2 var(--hand);color:#6c6a5c}
+
+form.block{border-top:2px solid var(--rule);padding-top:20px;display:grid;gap:12px}
+form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;margin:0;color:#6c6a5c}
+#text{width:100%;min-height:104px;resize:vertical;border:1.5px solid var(--rule);border-radius:10px;background:#fff;padding:12px 14px;font-size:26px;line-height:1.2;color:var(--ink)}
+#text::placeholder{color:#a9a393}
+.field{flex:1;min-width:160px;max-width:300px;border:1.5px solid var(--rule);border-radius:10px;background:#fff;padding:9px 12px;color:var(--ink)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row>span{font-size:13px;font-weight:600;color:#6c6a5c;min-width:84px}
+.fontpick button{background:#fff;border:1.5px solid var(--rule);border-radius:99px;padding:3px 13px 5px;font-size:21px;line-height:1.2;color:var(--ink)}
+.inkpick button{width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:var(--c);box-shadow:0 0 0 1.5px var(--rule)}
+.fontpick button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:#fff}
+.inkpick button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+.primary{font:400 18px/1 var(--display);letter-spacing:.03em;background:var(--pop);color:#fff;border:0;border-radius:99px;padding:13px 24px 12px;box-shadow:0 3px 0 #96173a}
+.primary:hover:not(:disabled){filter:brightness(1.08)}
+.primary:disabled{opacity:.5;cursor:default}
+.quiet{background:none;border:1.5px solid var(--rule);border-radius:99px;padding:10px 16px;color:var(--ink);font-weight:600;font-size:14px}
+.quiet:hover{border-color:var(--pop);color:var(--pop)}
+.status{font-size:14px;color:#55523f;margin:0;min-height:1.45em}
+.fine{font-size:13px;color:#6c6a5c;margin:0;max-width:62ch}
+@media (max-width:720px){.card{grid-template-columns:1fr}.cover{border-right:0;border-bottom:1px solid rgba(28,42,94,.25);padding:26px 22px 20px}.cover svg{max-width:170px;margin:4px 0 0}.inside{padding:24px 20px 22px;background-image:none}}
+</style>
+</head>
+<body>
+<main class="card">
+  <section class="cover" aria-label="Card cover">
+    <h1>Happy <span>Birth</span>day</h1>
+    <p id="who" hidden></p>
+    <svg viewBox="0 0 260 200" role="img" aria-label="A birthday cake with three lit candles">
+      <g fill="#d92b58"><circle cx="24" cy="30" r="5"/><rect x="214" y="18" width="10" height="10" transform="rotate(20 219 23)"/><circle cx="240" cy="92" r="4"/></g>
+      <g fill="#1c2a5e"><rect x="38" y="84" width="9" height="9" transform="rotate(-18 42 88)"/><circle cx="196" cy="54" r="4"/><circle cx="14" cy="120" r="3.5"/></g>
+      <g fill="#fbf6ea"><circle cx="60" cy="44" r="4"/><rect x="226" y="130" width="8" height="8" transform="rotate(30 230 134)"/></g>
+      <g stroke="#1c2a5e" stroke-width="3" stroke-linejoin="round">
+        <rect x="96" y="52" width="10" height="36" fill="#fbf6ea"/><rect x="125" y="44" width="10" height="44" fill="#fbf6ea"/><rect x="154" y="52" width="10" height="36" fill="#fbf6ea"/>
+        <path d="M101 46c-7-9 0-14 0-20 6 6 7 13 0 20zM130 38c-7-9 0-14 0-20 6 6 7 13 0 20zM159 46c-7-9 0-14 0-20 6 6 7 13 0 20z" fill="#d92b58"/>
+        <rect x="70" y="88" width="120" height="44" rx="6" fill="#fbf6ea"/>
+        <path d="M70 104c10 12 20 12 30 0s20-12 30 0 20 12 30 0 20-12 30 0" fill="none" stroke="#d92b58"/>
+        <rect x="42" y="132" width="176" height="50" rx="6" fill="#d92b58"/>
+        <path d="M42 152c11 12 22 12 33 0s22-12 33 0 22 12 33 0 22-12 33 0 22 12 44 0" fill="none" stroke="#fbf6ea"/>
+        <path d="M22 184h216" stroke-linecap="round"/>
+      </g>
+    </svg>
+    <p class="from">With love from the whole team</p>
+  </section>
+
+  <section class="inside" aria-label="Inside of the card">
+    <header><h2>Notes from the team</h2><span id="count" role="status">Opening the card</span></header>
+    <div id="notes" aria-live="polite"></div>
+    <p id="empty" hidden>No notes yet. Be the first to sign.</p>
+
+    <form id="gate" class="block" hidden>
+      <h3><label for="code">Enter the team code</label></h3>
+      <div class="row"><input id="code" class="field" autocomplete="off" placeholder="Code from the invite"><button class="primary" type="submit">Open the card</button></div>
+      <p id="gatestatus" class="status" role="status">Ask whoever sent you this card for the code.</p>
+    </form>
+
+    <form id="sign" class="block" hidden>
+      <h3>Sign the card</h3>
+      <div class="row"><span><label for="signer">Your name</label></span><input id="signer" class="field" maxlength="40" autocomplete="name" placeholder="How you want to sign"></div>
+      <textarea id="text" maxlength="280" aria-label="Your birthday wish" placeholder="Write your birthday wish here"></textarea>
+      <div class="row fontpick" role="group" aria-label="Handwriting"><span>Handwriting</span></div>
+      <div class="row inkpick" role="group" aria-label="Ink color"><span>Ink</span></div>
+      <div class="row">
+        <button id="save" class="primary" type="submit">Sign the card</button>
+        <button id="remove" class="quiet" type="button" hidden>Remove my note</button>
+      </div>
+      <p id="status" class="status" role="status"></p>
+      <p class="fine">Everyone with the card link sees your note and name. You can change or remove your note later from this same browser.</p>
+    </form>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var FONTS={caveat:['Caveat','Caveat'],kalam:['Kalam','Kalam'],patrick:['Patrick Hand','Patrick'],shadows:['Shadows Into Light','Shadows'],gloria:['Gloria Hallelujah','Gloria'],reenie:['Reenie Beanie','Reenie']};
+  var INKS={navy:['#1c2a5e','Navy'],berry:['#c2274f','Raspberry'],green:['#1f6b4a','Green'],violet:['#5b2d91','Violet'],black:['#22201d','Black']};
+  var signer=$('signer'),ta=$('text'),save=$('save'),remove=$('remove'),statusEl=$('status'),list=$('notes'),empty=$('empty'),count=$('count'),gate=$('gate'),sign=$('sign');
+  var params=new URLSearchParams(location.search),admin=params.get('admin')||'';
+  var code='',notes=[],mine=null,mineRef=null,dirty=false,font='caveat',ink='navy',timer=null;
+  var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
+  function fam(k){return '"'+(FONTS[k]||FONTS.caveat)[0]+'","Segoe Print","Bradley Hand",cursive'}
+  function col(k){return (INKS[k]||INKS.navy)[0]}
+  function say(t){statusEl.textContent=t}
+
+  var rec=String(CONFIG.recipient||'').trim().slice(0,40);
+  if(rec){$('who').textContent=rec+'!';$('who').hidden=false;document.title='Happy Birthday, '+rec}
+
+  async function rpc(fn,args){
+    var r=await fetch(CONFIG.url.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:CONFIG.key,'Content-Type':'application/json'},body:JSON.stringify(args)});
+    var t=await r.text(),j=null;try{j=t?JSON.parse(t):null}catch(e){}
+    if(!r.ok)throw new Error((j&&j.message)||('HTTP '+r.status));
+    return j;
+  }
+
+  // pickers
+  var fp=document.querySelector('.fontpick'),ip=document.querySelector('.inkpick');
+  Object.keys(FONTS).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=FONTS[k][1];b.style.fontFamily=fam(k);b.addEventListener('click',function(){font=k;dirty=true;pick()});fp.appendChild(b)});
+  Object.keys(INKS).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.setProperty('--c',INKS[k][0]);b.setAttribute('aria-label',INKS[k][1]+' ink');b.title=INKS[k][1];b.addEventListener('click',function(){ink=k;dirty=true;pick()});ip.appendChild(b)});
+  function pick(){
+    fp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===font))});
+    ip.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===ink))});
+    ta.style.fontFamily=fam(font);ta.style.color=col(ink);
+  }
+  pick();
+  ta.addEventListener('input',function(){dirty=true});
+  signer.addEventListener('input',function(){dirty=true});
+
+  function tilt(id){var h=0,s=String(id);for(var i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))%997;return ((h%9)-4)*0.55}
+
+  function render(){
+    list.replaceChildren();
+    notes.forEach(function(n){
+      var el=document.createElement('article');el.className='note';
+      el.style.setProperty('--tilt',tilt(n.id)+'deg');el.style.fontFamily=fam(n.font);el.style.color=col(n.ink);
+      var p=document.createElement('p');p.textContent=n.body;el.appendChild(p);
+      var f=document.createElement('footer'),s=document.createElement('span');
+      s.textContent='— '+n.name+(mine&&n.id===mine.id?' (you)':'');f.appendChild(s);
+      if(admin&&!(mine&&n.id===mine.id)){var b=document.createElement('button');b.type='button';b.textContent='Remove';
+        b.addEventListener('click',async function(){b.disabled=true;try{await rpc('card_admin_remove',{p_admin:admin,p_id:n.id});await load()}catch(e){b.disabled=false;b.textContent='Could not remove: '+e.message}});f.appendChild(b)}
+      el.appendChild(f);list.appendChild(el);
+    });
+    empty.hidden=notes.length>0;
+    count.textContent=notes.length===0?'Not signed yet':notes.length===1?'1 note':notes.length+' notes';
+  }
+  function syncForm(){
+    if(mine&&!dirty){signer.value=mine.name;ta.value=mine.body;if(FONTS[mine.font])font=mine.font;if(INKS[mine.ink])ink=mine.ink;pick()}
+    save.textContent=mine?'Update my note':'Sign the card';remove.hidden=!mine;
+  }
+
+  function showGate(msg){
+    clearInterval(timer);timer=null;sign.hidden=true;gate.hidden=false;empty.hidden=true;list.replaceChildren();
+    count.textContent='Locked';if(msg)$('gatestatus').textContent=msg;
+  }
+  async function load(){
+    var rows=await rpc('card_notes',{p_code:code});
+    notes=(rows||[]).map(function(r){return{id:String(r.id),name:String(r.name||'Someone').slice(0,40),body:String(r.body||'').slice(0,400),font:r.font,ink:r.ink}});
+    mine=mineRef?(notes.find(function(n){return n.id===mineRef.id})||null):null;
+    if(mineRef&&!mine){mineRef=null;store.del('bdaycard.mine')}
+    syncForm();render();
+  }
+  async function open(c){
+    code=c;
+    try{await load()}
+    catch(e){
+      if(/passcode/i.test(e.message)){store.del('bdaycard.code');showGate('That code did not work. Check it and try again.')}
+      else{count.textContent='Could not load';showGate('The card could not load ('+e.message+'). Check your connection and try again.')}
+      return;
+    }
+    store.set('bdaycard.code',code);gate.hidden=true;sign.hidden=false;
+    if(!timer)timer=setInterval(function(){if(!document.hidden)load().catch(function(){})},20000);
+  }
+
+  gate.addEventListener('submit',function(e){e.preventDefault();var c=$('code').value.trim();if(c){$('gatestatus').textContent='Opening the card';open(c)}});
+
+  sign.addEventListener('submit',async function(e){
+    e.preventDefault();
+    var name=signer.value.trim(),body=ta.value.trim();
+    if(!name){say('Add your name first.');signer.focus();return}
+    if(!body){say('Write a note first, then sign.');ta.focus();return}
+    save.disabled=true;say('Saving your note');
+    try{
+      if(mine){
+        var ok=await rpc('card_update',{p_id:mineRef.id,p_token:mineRef.token,p_name:name,p_body:body,p_font:font,p_ink:ink});
+        if(!ok)throw new Error('this note can no longer be edited');
+      }else{
+        var r=await rpc('card_sign',{p_code:code,p_name:name,p_body:body,p_font:font,p_ink:ink});
+        mineRef={id:String(r.id),token:String(r.edit_token)};store.set('bdaycard.mine',JSON.stringify(mineRef));
+      }
+      dirty=false;await load();say('Saved. Your note is on the card.');
+    }catch(err){say('Your note was not saved ('+err.message+'). Try again.')}
+    save.disabled=false;
+  });
+  remove.addEventListener('click',async function(){
+    if(!mineRef)return;remove.disabled=true;
+    try{await rpc('card_remove',{p_id:mineRef.id,p_token:mineRef.token});mineRef=null;store.del('bdaycard.mine');dirty=false;signer.value='';ta.value='';await load();say('Your note is off the card.')}
+    catch(err){say('Your note could not be removed ('+err.message+'). Try again.')}
+    remove.disabled=false;
+  });
+
+  // start
+  if(/YOUR-PROJECT/.test(CONFIG.url)||/YOUR-PUBLISHABLE/.test(CONFIG.key)){
+    count.textContent='Not set up yet';
+    showGate('This card is not connected yet. Open index.html in a text editor and fill in CONFIG at the top.');
+    $('code').disabled=true;gate.querySelector('button').disabled=true;return;
+  }
+  try{mineRef=JSON.parse(store.get('bdaycard.mine')||'null')}catch(e){mineRef=null}
+  var start=params.get('code')||store.get('bdaycard.code');
+  if(start)open(start);else showGate();
+})();
+</script>
+</body>
+</html>
