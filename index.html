@@ -12,7 +12,7 @@ var CONFIG = {
   key: "sb_publishable_vKnh4rHe5C8G0ip-U-t3LA_eHP3s6m7"
 };
 </script>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Bagel+Fat+One&family=Bebas+Neue&family=Caveat:wght@500&family=Cinzel:wght@700&family=Cormorant+Garamond:ital,wght@1,700&family=Figtree:wght@400;500;600&family=Fraunces:opsz,wght@9..144,800&family=Gloria+Hallelujah&family=Kalam&family=Pacifico&family=Patrick+Hand&family=Playfair+Display:ital,wght@1,700&family=Reenie+Beanie&family=Righteous&family=Shadows+Into+Light&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo+Black&family=Bagel+Fat+One&family=Baloo+2:wght@800&family=Bebas+Neue&family=Cinzel:wght@700&family=DM+Serif+Display&family=EB+Garamond:ital@1&family=Figtree:wght@400;500;600&family=Lora:wght@400;700&family=Marcellus&family=Nanum+Pen+Script&family=Nunito:wght@500&family=Quicksand:wght@700&family=Righteous&family=Special+Elite&display=swap">
 <style>
 /* Each design (theme) is a set of these tokens. "classic" is the default here. */
 :root{color-scheme:light;
@@ -21,7 +21,7 @@ var CONFIG = {
   --paper:#fbf6ea;--ink:#1c2a5e;--rule:#d9cfb8;--muted:#6c6a5c;
   --m1:#d92b58;--m2:#fbf6ea;--m3:#1c2a5e;
   --display:"Bagel Fat One","Arial Black",Impact,sans-serif;--ts:1;--title-style:normal;--title-weight:400;--title-track:.01em;
-  --ui:Figtree,"Segoe UI",system-ui,sans-serif;--hand:Caveat,"Segoe Print","Bradley Hand",cursive}
+  --ui:Figtree,"Segoe UI",system-ui,sans-serif;--hand:"Nanum Pen Script","Segoe Print","Bradley Hand",cursive}
 *{box-sizing:border-box}
 html{background:var(--bg2)}
 body{margin:0;padding:28px 16px 40px;min-height:100vh;background:radial-gradient(120% 80% at 50% 0%,var(--bg1) 0%,var(--bg2) 75%);color:var(--ink);font:500 15px/1.45 var(--ui)}
@@ -35,18 +35,19 @@ button{cursor:pointer}
 /* ---- For her ---- */
 [data-theme=blush]{--bg1:#4a1a2f;--bg2:#24101a;--cover:#f9d3dc;--cover-ink:#6b1f3a;--pattern:radial-gradient(circle,rgba(255,255,255,.55) 2px,transparent 2.5px) 0 0/22px 22px;
   --pop:#d6336c;--pop-deep:#9c1f4d;--paper:#fff8f8;--ink:#5a1a33;--rule:#ecd3da;--muted:#8a6170;--m1:#e75a8a;--m2:#fff4c9;--m3:#7fae7a;
-  --display:"Playfair Display",Georgia,serif;--title-style:italic;--title-weight:700;--ts:1.02}
+  --display:"DM Serif Display",Georgia,serif;--ts:1}
 [data-theme=garden]{--bg1:#25402e;--bg2:#13231a;--cover:#e4efd9;--cover-ink:#2f4a2a;--pattern:radial-gradient(circle at 25% 25%,rgba(107,154,91,.18) 3px,transparent 3.5px) 0 0/28px 28px;
   --pop:#b5476b;--pop-deep:#85304e;--paper:#fbfaf3;--ink:#2f4a2a;--rule:#d8dfc8;--muted:#6b7462;--m1:#ee8fac;--m2:#fff1b8;--m3:#6b9a5b;
-  --display:Fraunces,Georgia,serif;--title-weight:800;--ts:.98}
+  --display:Lora,Georgia,serif;--title-weight:700;--ts:.96}
 [data-theme=confetti]{--bg1:#3a1a5e;--bg2:#1a0c2c;--cover:#ff9fcf;--cover-ink:#3a0f5c;--pattern:radial-gradient(circle,#ffd23f 2.5px,transparent 3px) 0 0/34px 34px,radial-gradient(circle,#3ec7e0 2.5px,transparent 3px) 17px 17px/34px 34px;
-  --pop:#7b2ff7;--pop-deep:#4e15ad;--paper:#fffaf2;--ink:#3a0f5c;--rule:#ead9ee;--muted:#7d6a86;--m1:#ffd23f;--m2:#3ec7e0;--m3:#7b2ff7}
+  --pop:#7b2ff7;--pop-deep:#4e15ad;--paper:#fffaf2;--ink:#3a0f5c;--rule:#ead9ee;--muted:#7d6a86;--m1:#ffd23f;--m2:#3ec7e0;--m3:#7b2ff7;
+  --display:"Baloo 2","Arial Rounded MT Bold",Arial,sans-serif;--title-weight:800;--ts:1}
 [data-theme=lavender]{--bg1:#2f2852;--bg2:#16132a;--cover:#ddd2f7;--cover-ink:#3b2a6b;--pattern:radial-gradient(circle,rgba(255,255,255,.7) 1.5px,transparent 2px) 0 0/26px 26px;
   --pop:#7d4fc4;--pop-deep:#563394;--paper:#fbf9ff;--ink:#3b2a6b;--rule:#e2dbf2;--muted:#766d8f;--m1:#f6d36b;--m2:#ffffff;--m3:#8a5cd1;
-  --display:Pacifico,"Brush Script MT",cursive;--ts:.8;--title-track:0}
+  --display:Quicksand,"Arial Rounded MT Bold",Arial,sans-serif;--title-weight:700;--ts:.95;--title-track:0}
 [data-theme=champagne]{--bg1:#3a302a;--bg2:#1a1613;--cover:#f3e3d6;--cover-ink:#5b3a2e;--pattern:repeating-linear-gradient(135deg,rgba(185,120,90,.12) 0 2px,transparent 2px 14px);
   --pop:#a8664a;--pop-deep:#7a4530;--paper:#fffcf8;--ink:#4a3128;--rule:#ecdccf;--muted:#8b7366;--m1:#d9a27f;--m2:#fff6ec;--m3:#b9785a;
-  --display:"Cormorant Garamond",Georgia,serif;--title-style:italic;--title-weight:700;--ts:1.18}
+  --display:Marcellus,Georgia,serif;--ts:.92;--title-track:.02em}
 /* ---- For him ---- */
 [data-theme=midnight]{--bg1:#16203d;--bg2:#05070f;--cover:#141c3a;--cover-ink:#f1d58a;--pattern:radial-gradient(circle,rgba(241,213,138,.35) 1.2px,transparent 1.6px) 0 0/24px 24px;
   --pop:#d4a73c;--pop-deep:#9a7420;--pop-text:#141c3a;--paper:#fbf8ef;--ink:#141c3a;--rule:#ddd5bf;--muted:#6f6a5a;--m1:#f1d58a;--m2:#2a3566;--m3:#d4a73c;
@@ -76,7 +77,7 @@ try{(function(){var s=(new URLSearchParams(location.search).get('card')||'main')
 .cover{background:var(--pattern),var(--cover);color:var(--cover-ink);padding:36px 28px 28px;display:flex;flex-direction:column;gap:14px;border-right:1px solid rgba(0,0,0,.15);min-width:0}
 .cover h1{font-family:var(--display);font-style:var(--title-style);font-weight:var(--title-weight);letter-spacing:var(--title-track);font-size:calc(var(--ts) * clamp(38px,5vw,60px));line-height:.95;margin:0;text-wrap:balance;overflow-wrap:break-word}
 .cover h1 span{color:var(--pop)}
-#who{font:500 clamp(32px,4.4vw,46px)/1 var(--hand);margin:0;transform:rotate(-3deg);transform-origin:left;overflow-wrap:anywhere}
+#who{font:400 clamp(38px,5vw,54px)/1 var(--hand);margin:0;transform:rotate(-3deg);transform-origin:left;overflow-wrap:anywhere}
 .art{width:100%;max-width:260px;margin:auto auto 0}
 .art svg{width:100%;height:auto;display:block}
 .art .s{stroke:var(--cover-ink);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
@@ -107,9 +108,9 @@ try{(function(){var s=(new URLSearchParams(location.search).get('card')||'main')
 .note footer{margin-top:4px;font-size:.84em;opacity:.85;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .note footer button{font:600 12px/1 var(--ui);color:var(--muted);background:none;border:1px solid var(--rule);border-radius:99px;padding:5px 9px}
 .note footer button:hover{color:var(--pop);border-color:var(--pop)}
-.intro{margin:0;font:500 30px/1.2 var(--hand);color:var(--ink)}
+.intro{margin:0;font:400 34px/1.15 var(--hand);color:var(--ink)}
 #dlrow .status{min-height:0}
-#empty{margin:0;padding:26px 18px;border:2px dashed var(--rule);border-radius:10px;text-align:center;font:500 27px/1.2 var(--hand);color:var(--muted)}
+#empty{margin:0;padding:26px 18px;border:2px dashed var(--rule);border-radius:10px;text-align:center;font:400 20px/1.4 Arial,Helvetica,sans-serif;color:var(--muted)}
 
 form.block{border-top:2px solid var(--rule);padding-top:20px;display:grid;gap:12px}
 form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppercase;margin:0;color:var(--muted)}
@@ -163,7 +164,19 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
-  var FONTS={caveat:['Caveat','Caveat'],kalam:['Kalam','Kalam'],patrick:['Patrick Hand','Patrick'],shadows:['Shadows Into Light','Shadows'],gloria:['Gloria Hallelujah','Gloria'],reenie:['Reenie Beanie','Reenie']};
+  /* Handwriting choices: key -> [font, label, size scale, fallback, style] */
+  var FONTS={arial:['Arial','Arial',.8,'Helvetica,sans-serif','normal'],
+             rounded:['Nunito','Rounded',.82,'"Arial Rounded MT Bold",Arial,sans-serif','normal'],
+             serif:['Lora','Serif',.82,'Georgia,"Times New Roman",serif','normal'],
+             pen:['Nanum Pen Script','Pen',1.25,'"Segoe Print","Bradley Hand",cursive','normal'],
+             typewriter:['Special Elite','Typewriter',.86,'"Courier New",Courier,monospace','normal'],
+             letter:['EB Garamond','Letter',1,'Georgia,"Times New Roman",serif','italic']};
+  /* Notes signed with the earlier fonts show in the nearest new one. */
+  var LEGACY={caveat:'arial',kalam:'rounded',patrick:'rounded',neat:'rounded',gloria:'pen',shadows:'pen',reenie:'pen',pencil:'pen',brush:'pen',cursive:'letter'};
+  function fkey(k){return FONTS[k]?k:(LEGACY[k]||'arial')}
+  function fsc(k){return FONTS[fkey(k)][2]}
+  function fst(k){return FONTS[fkey(k)][4]}
+  function fspec(k,px){return fst(k)+' '+Math.round(px*fsc(k))+'px '+fam(k)}
   var INKS={navy:['#1c2a5e','Navy'],berry:['#c2274f','Raspberry'],green:['#1f6b4a','Green'],violet:['#5b2d91','Violet'],black:['#22201d','Black']};
 
   /* Designs: theme name -> cover illustration. Keep the names in step with add-themes.sql. */
@@ -211,9 +224,9 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
   var slug=String(params.get('card')||'main').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,40)||'main';
   var codeKey=slug==='main'?'bdaycard.code':'bdaycard.code.'+slug, mineKey=slug==='main'?'bdaycard.mine':'bdaycard.mine.'+slug, themeKey='bdaycard.theme.'+slug;
   var mode='team',recName='';
-  var code='',notes=[],mine=null,mineRef=null,dirty=false,font='caveat',ink='navy',timer=null;
+  var code='',notes=[],mine=null,mineRef=null,dirty=false,font='arial',ink='navy',timer=null;
   var store={get:function(k){try{return localStorage.getItem(k)}catch(e){return null}},set:function(k,v){try{localStorage.setItem(k,v)}catch(e){}},del:function(k){try{localStorage.removeItem(k)}catch(e){}}};
-  function fam(k){return '"'+(FONTS[k]||FONTS.caveat)[0]+'","Segoe Print","Bradley Hand",cursive'}
+  function fam(k){var f=FONTS[fkey(k)];return '"'+f[0]+'",'+f[3]}
   function col(k){return (INKS[k]||INKS.navy)[0]}
   function say(t){statusEl.textContent=t}
 
@@ -241,12 +254,12 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
 
   // pickers
   var fp=document.querySelector('.fontpick'),ip=document.querySelector('.inkpick');
-  Object.keys(FONTS).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=FONTS[k][1];b.style.fontFamily=fam(k);b.addEventListener('click',function(){font=k;dirty=true;pick()});fp.appendChild(b)});
+  Object.keys(FONTS).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.textContent=FONTS[k][1];b.style.fontFamily=fam(k);b.style.fontStyle=fst(k);b.style.fontSize=Math.round(21*fsc(k))+'px';b.addEventListener('click',function(){font=k;dirty=true;pick()});fp.appendChild(b)});
   Object.keys(INKS).forEach(function(k){var b=document.createElement('button');b.type='button';b.dataset.k=k;b.style.setProperty('--c',INKS[k][0]);b.setAttribute('aria-label',INKS[k][1]+' ink');b.title=INKS[k][1];b.addEventListener('click',function(){ink=k;dirty=true;pick()});ip.appendChild(b)});
   function pick(){
     fp.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===font))});
     ip.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.k===ink))});
-    ta.style.fontFamily=fam(font);ta.style.color=col(ink);
+    ta.style.fontFamily=fam(font);ta.style.fontStyle=fst(font);ta.style.fontSize=Math.round(26*fsc(font))+'px';ta.style.color=col(ink);
   }
   pick();
   ta.addEventListener('input',function(){dirty=true});
@@ -258,7 +271,7 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
     list.replaceChildren();
     notes.forEach(function(n){
       var el=document.createElement('article');el.className='note';
-      el.style.setProperty('--tilt',tilt(n.id)+'deg');el.style.fontFamily=fam(n.font);el.style.color=col(n.ink);
+      el.style.setProperty('--tilt',tilt(n.id)+'deg');el.style.fontFamily=fam(n.font);el.style.fontStyle=fst(n.font);el.style.fontSize=Math.round(25*fsc(n.font))+'px';el.style.color=col(n.ink);
       var p=document.createElement('p');p.textContent=n.body;el.appendChild(p);
       var f=document.createElement('footer'),s=document.createElement('span');
       s.textContent='— '+n.name+(mine&&n.id===mine.id?' (you)':'');f.appendChild(s);
@@ -270,7 +283,7 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
     count.textContent=notes.length===0?'Not signed yet':notes.length===1?'1 note':notes.length+' notes';
   }
   function syncForm(){
-    if(mine&&!dirty){signer.value=mine.name;ta.value=mine.body;if(FONTS[mine.font])font=mine.font;if(INKS[mine.ink])ink=mine.ink;pick()}
+    if(mine&&!dirty){signer.value=mine.name;ta.value=mine.body;font=fkey(mine.font);if(INKS[mine.ink])ink=mine.ink;pick()}
     save.textContent=mine?'Update my note':'Sign the card';remove.hidden=!mine;
   }
 
@@ -325,19 +338,19 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
   async function exportImage(){
     var cs=getComputedStyle(document.body),v=function(n){return cs.getPropertyValue(n).trim()};
     var disp=v('--display'),tStyle=v('--title-style')||'normal',tWeight=v('--title-weight')||'400',ts=parseFloat(v('--ts'))||1;
-    var ui='Figtree,"Segoe UI",system-ui,sans-serif',hand='Caveat,"Segoe Print",cursive';
+    var ui='Figtree,"Segoe UI",system-ui,sans-serif',hand='"Nanum Pen Script","Segoe Print",cursive';
     var W=1600,P=72,GAP=48,COLS=3,colW=(W-2*P-GAP*(COLS-1))/COLS,NS=36,LH=46;
     var titleFont=function(sz){return tStyle+' '+tWeight+' '+sz+'px '+disp};
-    var loads=[document.fonts.load(titleFont(Math.round(104*ts))),document.fonts.load('500 76px Caveat'),document.fonts.load('600 22px Figtree')];
-    notes.forEach(function(n){loads.push(document.fonts.load(NS+'px '+fam(n.font)))});
+    var loads=[document.fonts.load(titleFont(Math.round(104*ts))),document.fonts.load('400 84px "Nanum Pen Script"'),document.fonts.load('600 22px Figtree')];
+    notes.forEach(function(n){loads.push(document.fonts.load(fspec(n.font,NS)))});
     try{await Promise.all(loads)}catch(e){}
     var art=await artImage();
     var cv=document.createElement('canvas');cv.width=W;cv.height=100;var ctx=cv.getContext('2d');
     var placed=[],cols=[];for(var i=0;i<COLS;i++)cols.push(0);
     notes.forEach(function(n){
-      ctx.font=NS+'px '+fam(n.font);var lines=wrap(ctx,n.body,colW-16);
-      var h=lines.length*LH+LH+28,c=cols.indexOf(Math.min.apply(null,cols));
-      placed.push({n:n,lines:lines,x:P+c*(colW+GAP),y:cols[c],h:h});cols[c]+=h+20;
+      ctx.font=fspec(n.font,NS);var lines=wrap(ctx,n.body,colW-16),lh=Math.round(LH*fsc(n.font));
+      var h=lines.length*lh+lh+28,c=cols.indexOf(Math.min.apply(null,cols));
+      placed.push({n:n,lines:lines,lh:lh,x:P+c*(colW+GAP),y:cols[c],h:h});cols[c]+=h+20;
     });
     var COVER=440,TOP=COVER+140,body=Math.max(Math.max.apply(null,cols),120);
     cv.height=TOP+body+110;ctx=cv.getContext('2d');
@@ -348,18 +361,18 @@ form.block h3{font:600 12px/1 var(--ui);letter-spacing:.14em;text-transform:uppe
     while(ctx.measureText('Happy Birthday').width>W-2*P-560&&sz>40){sz-=4;ctx.font=titleFont(sz)}
     var x=P,y=110+sz*0.75;
     [['Happy ',v('--cover-ink')],['Birth',v('--pop')],['day',v('--cover-ink')]].forEach(function(p){ctx.fillStyle=p[1];ctx.fillText(p[0],x,y);x+=ctx.measureText(p[0]).width});
-    if(recName){ctx.save();ctx.translate(P+6,y+105);ctx.rotate(-3*Math.PI/180);ctx.font='500 76px '+hand;ctx.fillStyle=v('--cover-ink');ctx.fillText(recName+'!',0,0);ctx.restore()}
+    if(recName){ctx.save();ctx.translate(P+6,y+105);ctx.rotate(-3*Math.PI/180);ctx.font='400 84px '+hand;ctx.fillStyle=v('--cover-ink');ctx.fillText(recName+'!',0,0);ctx.restore()}
     ctx.font='600 22px '+ui;ctx.fillStyle=v('--cover-ink');if('letterSpacing' in ctx)ctx.letterSpacing='3px';
     ctx.fillText('WITH LOVE FROM THE WHOLE TEAM',P,COVER-48);if('letterSpacing' in ctx)ctx.letterSpacing='0px';
     ctx.fillStyle=v('--ink');ctx.font=tStyle+' '+tWeight+' 46px '+disp;ctx.fillText('Notes from your team',P,COVER+92);
     placed.forEach(function(p){
       ctx.save();ctx.translate(p.x+colW/2,TOP+p.y+p.h/2);ctx.rotate(tilt(p.n.id)*Math.PI/180);ctx.translate(-colW/2,-p.h/2);
-      ctx.fillStyle=col(p.n.ink);ctx.font=NS+'px '+fam(p.n.font);
-      p.lines.forEach(function(l,i){ctx.fillText(l,8,LH*(i+1)-8)});
-      ctx.globalAlpha=.85;ctx.font=Math.round(NS*.84)+'px '+fam(p.n.font);ctx.fillText('— '+p.n.name,8,LH*(p.lines.length+1)-4);
+      ctx.fillStyle=col(p.n.ink);ctx.font=fspec(p.n.font,NS);
+      p.lines.forEach(function(l,i){ctx.fillText(l,8,p.lh*(i+1)-8)});
+      ctx.globalAlpha=.85;ctx.font=fspec(p.n.font,NS*.84);ctx.fillText('— '+p.n.name,8,p.lh*(p.lines.length+1)-4);
       ctx.restore();
     });
-    if(!placed.length){ctx.fillStyle=v('--muted');ctx.font='500 40px '+hand;ctx.fillText('No notes yet.',P,TOP+50)}
+    if(!placed.length){ctx.fillStyle=v('--muted');ctx.font='400 44px '+hand;ctx.fillText('No notes yet.',P,TOP+50)}
     ctx.fillStyle=v('--muted');ctx.font='500 22px '+ui;ctx.textAlign='center';
     ctx.fillText(notes.length+(notes.length===1?' note':' notes')+' · '+new Date().toLocaleDateString(undefined,{year:'numeric',month:'long',day:'numeric'}),W/2,cv.height-44);
     return new Promise(function(res,rej){cv.toBlob(function(b){b?res(b):rej(new Error('the browser could not make it'))},'image/png')});
